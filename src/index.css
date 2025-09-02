@@ -1,0 +1,44 @@
+body {
+  background-color: dodgerblue;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background-color: dodgerblue;
+  color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.warning {
+  background-color: salmon;
+  color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  margin: 20px;
+  font-size: 22px;
+}
+
+/* Styling the Rating Component */
+
+.container {
+  max-width: 250px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.star {
+  font-size: 22px;
+  color: #ccc;
+}

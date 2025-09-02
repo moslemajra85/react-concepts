@@ -42,3 +42,48 @@ body {
   font-size: 22px;
   color: #ccc;
 }
+
+/* Style the Counter Component */
+
+.counter {
+  border: 1px solid lightgrey;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #333;
+  max-width: 300px;
+  margin: 25px auto;
+}
+
+.count {
+  border: 1px solid lightblue;
+  width: 30%;
+  text-align: center;
+  padding: 12px;
+  margin: 18px auto;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  border: none;
+  font-size: 22px;
+  border-radius: 8px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.plus {
+  background-color: dodgerblue;
+  color: #fff;
+}
+
+.minus {
+  background-color: red;
+  color: #fff;
+  padding: 8px;
+}

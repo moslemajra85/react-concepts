@@ -41,6 +41,11 @@ body {
 .star {
   font-size: 22px;
   color: #ccc;
+  cursor: pointer;
+}
+
+.star.active {
+  color: goldenrod;
 }
 
 /* Style the Counter Component */

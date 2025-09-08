@@ -1,15 +1,23 @@
+import { useState } from "react"
 const Rating = (props) => {
+
+    const [rating, setRating] = useState(0)
+    const [hover, setHover] = useState(0)
+
     const numbers = [1, 2, 3, 4, 5]
 
 
-    const onHover = (desc) => {
+    const onHover = (star) => {
 
-        console.log(desc)
+        setHover(star)
+        
+
     }
 
-    const handleClick = () => {
+    const handleClick = (number) => {
 
-        console.log("Star is clicked");
+        setRating(number)
+
     }
 
     return (
@@ -21,11 +29,11 @@ const Rating = (props) => {
 
                 {
                     numbers.map((number) => <span
-                        onMouseEnter={() => onHover('MouseEntered')}
-                        onMouseLeave={() => onHover('MouseLeft')}
-                        onClick={handleClick}
+                        onMouseEnter={() => onHover(number)}
+                        onMouseLeave={() => onHover()}
+                        onClick={() => handleClick(number)}
 
-                        className="star"
+                        className={`star ${number <= (hover || rating) ? 'active' : ''}`}
                         key={number}>{'\u2605'}</span>)
                 }
 

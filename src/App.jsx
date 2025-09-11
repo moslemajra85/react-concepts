@@ -1,15 +1,11 @@
-import Counter from "./components/Counter"
-import Rating from "./components/Rating"
-import Like from "./components/Like"
+import Test from "./components/Test"
 const App = () => {
+
 
   return (
     <div>
 
-
-      <Like />
-
-
+      <Test />
 
     </div>
   )

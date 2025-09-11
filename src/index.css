@@ -1,94 +1,288 @@
 body {
-  background-color: dodgerblue;
-}
-
-.header {
+  font-family: sans-serif;
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
-  background-color: dodgerblue;
-  color: #fff;
-  padding: 10px;
-  border-radius: 10px;
+  min-height: 100vh;
+  background-color: #f0f2f5;
 }
 
-.warning {
-  background-color: salmon;
-  color: #fff;
-  padding: 10px;
-  border-radius: 10px;
+.mood-container {
+  background-color: white;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   text-align: center;
-  margin: 20px;
-  font-size: 22px;
-}
-
-/* Styling the Rating Component */
-
-.container {
-  max-width: 250px;
-  padding: 20px;
-  background-color: #fff;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.stars {
   display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-.star {
-  font-size: 22px;
-  color: #ccc;
-  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
-.star.active {
+.mood-emoji {
+  font-size: 4rem;
+  margin: 0;
+}
+
+.mood-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.mood-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.active {
   color: goldenrod;
 }
 
-/* Style the Counter Component */
-
-.counter {
-  border: 1px solid lightgrey;
-  padding: 20px;
-  border-radius: 10px;
-  background-color: #fff;
-  color: #333;
-  max-width: 300px;
-  margin: 25px auto;
+.rating-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  min-width: 320px;
+  margin: 2rem auto;
 }
 
-.count {
-  border: 1px solid lightblue;
-  width: 30%;
-  text-align: center;
-  padding: 12px;
-  margin: 18px auto;
+.rating-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #2d3748;
+  letter-spacing: 0.5px;
 }
 
-.actions {
+.rating-stars {
   display: flex;
   gap: 10px;
-  justify-content: center;
+  margin-bottom: 0.5rem;
 }
 
-.btn {
-  border: none;
-  font-size: 22px;
-  border-radius: 8px;
-  padding: 4px;
+.star {
+  font-size: 2.5rem;
+  color: #e4e5e9;
+  transition: color 0.2s, transform 0.2s;
   cursor: pointer;
+  user-select: none;
 }
 
-.plus {
-  background-color: dodgerblue;
-  color: #fff;
+.star.active,
+.star:hover {
+  color: #ffc107;
+  transform: scale(1.15);
 }
 
-.minus {
-  background-color: red;
+.star:active {
+  transform: scale(0.95);
+}
+
+/* Optional: subtle animation for hover */
+.rating-stars .star:hover ~ .star {
+  color: #e4e5e9;
+}
+
+.rating-submit-btn {
+  margin-top: 1.2rem;
+  background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
   color: #fff;
-  padding: 8px;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s, transform 0.2s;
+  outline: none;
+  display: block;
+}
+
+.rating-submit-btn:hover {
+  background: linear-gradient(90deg, #0056b3 0%, #007bff 100%);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.rating-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(44, 62, 80, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.rating-modal {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  padding: 2rem 2.5rem;
+  min-width: 320px;
+  text-align: center;
+  animation: modalFadeIn 0.3s;
+}
+
+.rating-modal h2 {
+  margin-bottom: 0.5rem;
+  color: #007bff;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.rating-modal p {
+  margin-bottom: 1.2rem;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.rating-modal button {
+  background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s, transform 0.2s;
+  outline: none;
+}
+
+.rating-modal button:hover {
+  background: linear-gradient(90deg, #0056b3 0%, #007bff 100%);
+  transform: translateY(-2px) scale(1.04);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* CarList styles */
+.cars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  justify-items: center;
+  padding: 2rem;
+  background: #f5f6fa;
+}
+
+.car {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 1.5px 4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  width: 320px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.car:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18), 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.car img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee;
+}
+
+.desc {
+  padding: 1.2rem 1rem 1.5rem 1rem;
+  text-align: center;
+}
+
+.desc h2 {
+  margin: 0.5rem 0 0.2rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #222;
+  letter-spacing: 1px;
+}
+
+.desc h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #555;
+  opacity: 0.85;
+}
+
+/* Car Card Styles from Test.jsx */
+.car-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  width: 350px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e2e8f0;
+}
+
+.car-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.car-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #f1f1f1;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.car-card-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+}
+
+.car-card-price {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  margin: 0;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+.car-card-description {
+  font-size: 1rem;
+  color: #4a5568;
+  line-height: 1.5;
+  margin: 0;
 }
